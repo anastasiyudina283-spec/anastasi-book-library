@@ -1957,6 +1957,38 @@
 
 
   const books = {
+    avaRaniObolstitel: {
+  "id": "avaRaniObolstitel",
+  "title": "Обольститель",
+  "author": "Ава Рани",
+  "series": "Миллиардеры биотеха",
+  "number": "3",
+  "cover": "obolstitel.png",
+  "file": "obolstitel.epub",
+  "tag": "РАННИЙ ДОСТУП",
+  "earlyAccess": {
+    "price": 150,
+    "paymentUrl": "https://payform.ru/5sd5WxC/",
+    "publicFrom": "2026-12-10"
+  },
+  "tropes": [
+    "фиктивный брак",
+    "вынужденная близость",
+    "заботливый и защищающий герой",
+    "исцеление через любовь",
+    "одна кровать"
+  ],
+  "annotation": [
+    "Иногда любовь оказывается хитрее самых продуманных планов.",
+    "Пенелопа Чен-Астор сбежала от удушающих ожиданий своей богатой семьи в Сингапуре, чтобы построить независимую жизнь и стать успешным юристом на Манхэттене. Но семейные обязательства вновь дают о себе знать, когда выясняется, что по завещанию дедушки она должна состоять в браке целый год, чтобы получить наследство.",
+    "Пенелопа с радостью отказалась бы от этих денег, но на кону стоит и имущество ее матери. И единственный способ защитить ее – выполнить условия завещания.",
+    "На сцену выходит Ксандер Саттон – миллиардер и сооснователь инвестиционной компании «Dawn Capital». Благодаря своему обаянию и неизменной улыбке он привык с легкостью покорять сердца, но Пенелопа всегда оставалась невосприимчивой к его чарам.",
+    "Когда обстоятельства загоняют ее в угол и она просит Ксандера на год притвориться ее мужем, он видит в этом прекрасную возможность наконец завоевать единственную женщину, которая всегда держала его на расстоянии.",
+    "Но чем ближе они становятся, тем сложнее продолжать притворяться.",
+    "То, что начиналось как исключительно деловая договоренность, быстро перерастает в страстные встречи и настоящие чувства. А когда в дело вмешиваются назойливые родственники, корпоративный шпионаж и серьезные судебные разбирательства, Ксандеру и Пенелопе предстоит решить, действительно ли наследство – единственное, что они рискуют потерять по истечении года."
+  ]
+},
+
 
     avaRaniNaslednik: {
       id:"avaRaniNaslednik",
@@ -3181,13 +3213,10 @@
   }
 
 
-  // Общий доступ начинается 4 декабря по московскому времени.
+  // Дата общего доступа каждой книги по московскому времени.
   function isEarlyAccessActive(book) {
     if (!book || !book.earlyAccess) return false;
-    const todayMoscow = new Intl.DateTimeFormat("en-CA", {
-      timeZone:"Europe/Moscow", year:"numeric", month:"2-digit", day:"2-digit"
-    }).format(new Date());
-    return todayMoscow < book.earlyAccess.publicFrom;
+    return Date.now() < Date.parse(book.earlyAccess.publicFrom + "T00:00:00+03:00");
   }
 
   function openEarlyAccessModal() {
@@ -3195,6 +3224,10 @@
     if (!isEarlyAccessActive(book)) return;
     const modal = document.getElementById("earlyAccessModal");
     document.getElementById("earlyAccessTitle").textContent = book.title;
+    const releaseDate = new Date(book.earlyAccess.publicFrom + "T12:00:00+03:00");
+    const releaseLabel = new Intl.DateTimeFormat("ru-RU", {day:"numeric", month:"long", year:"numeric", timeZone:"Europe/Moscow"}).format(releaseDate);
+    document.getElementById("earlyAccessReleaseDate").textContent = releaseLabel;
+    document.getElementById("earlyAccessReleaseNote").textContent = releaseLabel;
     document.getElementById("earlyAccessTermsCheck").checked = false;
     document.getElementById("earlyAccessPrivacyCheck").checked = false;
     updateEarlyAccessConsent();
@@ -3266,9 +3299,9 @@
   function renderHomeBooks() {
 
     const newestBooks = [
+      books.avaRaniObolstitel,
       books.avaRaniNaslednik,
-      books.zapasnaya,
-      books.paktSopernikov
+      books.zapasnaya
     ];
 
     document.getElementById("homeBooks").innerHTML =
@@ -4064,9 +4097,9 @@
       <h2 id="earlyAccessHeading">Получить книгу раньше</h2>
       <p id="earlyAccessTitle" class="early-access-book-name"></p>
       <div class="early-access-facts">
-        <div>Общий доступ <strong>4 декабря 2026</strong></div>
+        <div>Общий доступ <strong id="earlyAccessReleaseDate"></strong></div>
       </div>
-      <p class="early-access-note">Разовый платеж, без подписки. Книга предоставляется для личного использования. С 4 декабря она будет доступна для обычного скачивания.</p>
+      <p class="early-access-note">Разовый платеж, без подписки. Книга предоставляется для личного использования. С <span id="earlyAccessReleaseNote"></span> она будет доступна для обычного скачивания.</p>
       <label class="early-access-consent"><input id="earlyAccessTermsCheck" type="checkbox" onchange="updateEarlyAccessConsent()"><span>Я принимаю <a href="usloviya-rannego-dostupa.pdf" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Условия раннего доступа</a></span></label>
       <label class="early-access-consent"><input id="earlyAccessPrivacyCheck" type="checkbox" onchange="updateEarlyAccessConsent()"><span>Я ознакомилась с <a href="politika-personalnyh-dannyh.pdf" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Политикой обработки персональных данных</a></span></label>
       <button type="button" id="earlyAccessPayButton" class="early-access-pay" onclick="openEarlyAccessPayment()" disabled>ПЕРЕЙТИ К ОПЛАТЕ</button>
