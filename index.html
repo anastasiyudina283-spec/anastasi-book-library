@@ -1769,6 +1769,8 @@
     </section>
 
 
+    <section id="detailReadingNote" class="info-card" style="display:none" aria-label="Порядок чтения"><div class="annotation" id="detailReadingNoteText"></div></section>
+
     <section class="info-card">
         <img class="book-tropes-autumn" src="winter-details.png" alt="" aria-hidden="true">
 
@@ -1968,6 +1970,27 @@
 
 
   const books = {
+    rozhdestvoSBossami: {
+  "id": "rozhdestvoSBossami",
+  "title": "Рождество с боссами",
+  "author": "Оливия Хейл",
+  "series": "Миллиардеры Нью-Йорка",
+  "number": "Бонусная новелла",
+  "cover": "rozhdestvo-s-bossami.png",
+  "file": "rozhdestvo-s-bossami.epub",
+  "tag": "НОВИНКА",
+  "readingNote": "Прочитать все книги серии можно в нашем приложении, обязательно сделайте это перед прочтением данной книги",
+  "tropes": [
+    "рождественская романтика",
+    "жизнь после счастливого финала",
+    "семейный уют",
+    "тайный санта"
+  ],
+  "annotation": [
+    "Прошло два года с тех пор, как завершилась история «Миллиардеров Нью-Йорка». Все пять пар вовсю готовятся к рождественским праздникам.",
+    "Кто в этом году вел себя хорошо, а кто успел нашалить? Какую тайну скрывает Одри? И что, черт возьми, можно подарить Виктору на Тайного Санту?"
+  ]
+},
     avaRaniObolstitel: {
   "id": "avaRaniObolstitel",
   "title": "Обольститель",
@@ -3283,7 +3306,7 @@
 
           ${book.number != null && /^\d+(?:[.,]\d+)?$/.test(String(book.number).trim()) ? `
             <div class="series-book-number">КНИГА ${String(book.number).trim()}</div>
-          ` : ""}
+          ` : book.readingNote ? `<div class="series-book-number">БОНУСНАЯ НОВЕЛЛА</div>` : ""}
 
           <span class="tag">
             ${isEarlyAccessActive(book) ? "РАННИЙ ДОСТУП" : (book.earlyAccess ? "НОВИНКА" : book.tag)}
@@ -3300,9 +3323,9 @@
   function renderHomeBooks() {
 
     const newestBooks = [
+      books.rozhdestvoSBossami,
       books.avaRaniObolstitel,
-      books.avaRaniNaslednik,
-      books.zapasnaya
+      books.avaRaniNaslednik
     ];
 
     document.getElementById("homeBooks").innerHTML =
@@ -3740,6 +3763,9 @@
 
     document.getElementById("detailNumber").textContent =
       "♡ Книга: " + book.number;
+
+    document.getElementById("detailReadingNote").style.display = book.readingNote ? "" : "none";
+    document.getElementById("detailReadingNoteText").textContent = book.readingNote || "";
 
     document.getElementById("detailTropes").innerHTML =
       book.tropes
