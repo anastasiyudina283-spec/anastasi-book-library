@@ -1561,6 +1561,7 @@
 .club-docs{display:grid;gap:10px}
 .club-docs a{font-size:11px;line-height:1.5;color:var(--pink-dark);text-decoration:underline;text-underline-offset:3px}
 .club-continue{display:block;width:100%;margin-top:15px;font-size:12px;font-weight:600;min-height:48px;letter-spacing:0}
+.club-continue[hidden]{display:none}
 .club-checkout-summary{display:grid;gap:12px;font-size:12px}
 .club-checkout-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .club-checkout-row strong{text-align:right;font-weight:600}
@@ -1720,6 +1721,7 @@
         </div>
         <p class="club-help">Разовая оплата за выбранный период, без автоматического списания. Набор с 2 по 7 января включительно.</p>
         <p class="club-help" id="clubPlanSummary" aria-live="polite">Выбрано: 1 месяц · 400 ₽</p>
+        <button type="button" class="early-access-pay club-continue" id="clubCheckoutButton" onclick="openClubCheckout()" disabled>ОФОРМИТЬ ПОДПИСКУ</button>
 
       </section>
     </div>
@@ -3353,13 +3355,23 @@
   }
 
 
-  // Информационный экран клуба, без оплаты внутри Telegram Mini App.
-  const clubSettings = {start:Date.parse("2027-01-02T00:00:00+03:00"),end:Date.parse("2027-01-08T00:00:00+03:00"),prices:{1:400,2:700,3:1000}};
+  // Экран клуба; оформление открывается на внешней странице.
+  const clubSettings = {start:Date.parse("2027-01-01T22:50:00+03:00"),end:Date.parse("2027-01-08T00:00:00+03:00"),prices:{1:400,2:700,3:1000}};
   function updateClubLabel(){
     const now=Date.now();
-    const label=now>=clubSettings.end?"Набор закрыт":"Набор с 2 по 7 января включительно";
+    const open=now>=clubSettings.start&&now<clubSettings.end;
+    const label=now>=clubSettings.end?"Набор закрыт":open?"Набор открыт до 7 января":"Набор с 2 по 7 января включительно";
+    const buy=document.getElementById("clubCheckoutButton");buy.disabled=!open;buy.hidden=!open;
     document.getElementById("clubPromoState").textContent=label;
     document.getElementById("clubDetailState").textContent=label;
+  }
+  function openClubCheckout(){
+    updateClubLabel();
+    if(document.getElementById("clubCheckoutButton").disabled)return;
+    const selected=Number(document.querySelector('.club-plan[aria-pressed="true"]')?.dataset.plan)||1;
+    const url="https://anastasi-book-payments.nastyaydina283.workers.dev/club?months="+([1,2,3].includes(selected)?selected:1);
+    if(window.Telegram?.WebApp?.openLink)window.Telegram.WebApp.openLink(url);
+    else window.open(url,"_blank","noopener,noreferrer");
   }
   function openClub(){
     hideScreens();screens.club.classList.add("active");
