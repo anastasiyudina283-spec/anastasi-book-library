@@ -1525,6 +1525,53 @@
 #favoritesScreen .catalog-cat {width:clamp(215px,72vw,330px) !important;right:0 !important;bottom:0 !important;}
 #bookScreen .book-tropes-autumn {width:clamp(100px,32vw,155px) !important;top:-22px !important;right:0 !important;opacity:1 !important;}
 
+/* Книжная подписка v48 — в утвержденной зимней палитре */
+.club-promo{position:relative;margin:4px 18px 22px;padding:21px 19px 19px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);background:linear-gradient(145deg,#fff9fc 0%,#f8fafe 64%,#e0edf8 100%);overflow:hidden}
+.club-promo::after{content:"♡";position:absolute;right:14px;top:11px;font:48px/1 "Cormorant Garamond",serif;color:#e5bfd1;opacity:.34;pointer-events:none}
+.club-eyebrow{color:var(--pink-dark);font-size:10px;font-weight:600;letter-spacing:1.75px;text-transform:uppercase;position:relative;z-index:1}
+.club-title{font:600 36px/.96 "Cormorant Garamond",Georgia,serif;margin:9px 0 8px;position:relative;z-index:1}
+.club-subtitle{font-size:12px;line-height:1.6;color:var(--muted);max-width:240px;margin:0 0 16px}
+.club-badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:7px 10px;background:var(--pink-soft);color:var(--pink-dark);font-size:10px;font-weight:500;line-height:1.2}
+.club-promo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;position:relative;z-index:1}.club-promo-row .club-badge{max-width:185px;line-height:1.45}.club-promo-row .club-primary{flex-shrink:0}
+.club-promo-price{font:600 25px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--pink-dark);white-space:nowrap}
+.club-primary{border-radius:12px;background:var(--pink-dark);color:#fff;font-size:10px;font-weight:500;letter-spacing:.5px;padding:12px 15px;min-height:42px}
+.club-detail{padding:18px 18px 12px}
+.club-back{font-size:12px;color:var(--pink-dark);padding:4px 0 14px;font-weight:500}
+.club-detail-hero{position:relative;border:1px solid var(--line);border-radius:20px;padding:22px 18px;background:linear-gradient(145deg,#fff9fc,#eaf2fb);overflow:hidden;box-shadow:var(--shadow)}
+.club-detail-hero .club-title{font-size:40px}
+.club-info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 15px;margin-top:15px}
+.club-info h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--text);margin:0 0 12px}
+.club-list{padding:0;margin:0;list-style:none;display:grid;gap:10px;font-size:12px;line-height:1.5}
+.club-list li{display:flex;gap:8px;align-items:flex-start}
+.club-list li::before{content:"♡";color:var(--pink-dark);flex:none;font-weight:bold}
+.club-book-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.club-book-card{min-width:0;text-align:center}
+.club-book-cover{aspect-ratio:2/3;width:100%;border-radius:10px;border:1px solid #d5bdcb;background:linear-gradient(135deg,#dce9f6,#f5dce8);display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--pink-dark);overflow:hidden}
+.club-book-cover b{font:600 38px/1 "Cormorant Garamond",Georgia,serif}
+.club-book-cover small{font-size:8px;letter-spacing:.8px;margin-top:8px}
+.club-book-title{font-size:10px;font-weight:500;line-height:1.4;margin-top:8px}
+.club-book-status{font-size:9px;color:var(--muted);line-height:1.4;margin-top:4px}
+.club-plan-list{display:grid;gap:8px}
+.club-plan{width:100%;text-align:left;display:flex;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+.club-plan[aria-pressed=true]{border:1.5px solid var(--pink-dark);background:#fff6fa;box-shadow:0 0 0 1px #eac7d8}
+.club-plan span{font-size:12px;font-weight:500}
+.club-plan small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
+.club-plan strong{color:var(--pink-dark);font:600 24px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.club-help{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+.club-docs{display:grid;gap:10px}
+.club-docs a{font-size:11px;line-height:1.5;color:var(--pink-dark);text-decoration:underline;text-underline-offset:3px}
+.club-continue{display:block;width:100%;margin-top:15px;font-size:12px;font-weight:600;min-height:48px;letter-spacing:0}
+.club-checkout-summary{display:grid;gap:12px;font-size:12px}
+.club-checkout-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.club-checkout-row strong{text-align:right;font-weight:600}
+.club-checkout-total{border-top:1px solid var(--line);padding-top:13px;margin-top:2px}
+.club-checkout-total strong{font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--pink-dark)}
+.club-agreement{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.6;margin-top:16px}
+.club-agreement input{accent-color:var(--pink-dark);width:16px;height:16px;flex-shrink:0;margin:1px 0 0}
+.club-continue:disabled{opacity:.48;cursor:default}
+
+@media(max-width:350px){.club-promo-row{align-items:flex-start;flex-direction:column}.club-promo-row .club-primary{width:100%}.club-title{font-size:31px}.club-book-cover small{font-size:7px}}
+
 </style>
 </head>
 
@@ -1590,6 +1637,16 @@
       </div>
     </section>
 
+    <section class="club-promo" aria-labelledby="clubPromoTitle">
+      <div class="club-eyebrow">КНИЖНЫЙ КЛУБ АНАСТЕЙШИ</div>
+      <h2 class="club-title" id="clubPromoTitle">Книжная подписка</h2>
+      <p class="club-subtitle">2–4 новинки в раннем доступе и закрытый клуб для моих кошечек ♡</p>
+      <div class="club-promo-row">
+        <span class="club-badge" id="clubPromoState">Набор с 2 по 7 января включительно</span>
+        <button type="button" class="club-primary" onclick="openClub()">ПОДРОБНЕЕ →</button>
+      </div>
+    </section>
+
     <section class="section">
 
       <div class="section-header">
@@ -1628,6 +1685,46 @@
 
   </section>
 
+
+  <section id="clubScreen" class="screen">
+    <div class="club-detail">
+      <button class="club-back" type="button" onclick="openHome()">← На главную</button>
+      <section class="club-detail-hero">
+        <div class="club-eyebrow">КНИЖНЫЙ КЛУБ АНАСТЕЙШИ</div>
+        <h1 class="club-title">Книжный январь</h1>
+        <p class="club-subtitle">Новые истории раньше всех и свое уютное книжное пространство ♡</p>
+        <span class="club-badge" id="clubDetailState">Набор запланирован на 2–7 января</span>
+      </section>
+      <section class="club-info">
+        <h2>Что входит в подписку</h2>
+        <ul class="club-list">
+          <li>От 2 до 4 новых книг в раннем доступе</li>
+          <li>Закрытый книжный клуб, обсуждения и голосования</li>
+          <li>Специальные условия продления для участниц клуба</li>
+        </ul>
+      </section>
+      <section class="club-info">
+        <h2>Книжные планы</h2>
+        <div class="club-book-row">
+          <article class="club-book-card"><div class="club-book-cover"><img src="dolzhno-byt-eto-lyubov.png" alt="Должно быть, это любовь — Кэрри Элкс" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="club-book-title">Должно быть, это любовь</div><div class="club-book-status">Кэрри Элкс · Скоро</div></article>
+          <article class="club-book-card"><div class="club-book-cover"><b>?</b><small>SECRET BOOK</small></div><div class="club-book-title">Секретная новинка</div><div class="club-book-status">Скоро</div></article>
+          <article class="club-book-card"><div class="club-book-cover"><b>?</b><small>SECRET BOOK</small></div><div class="club-book-title">Секретная новинка</div><div class="club-book-status">Скоро</div></article>
+        </div>
+      </section>
+      <section class="club-info">
+        <h2>Срок подписки</h2>
+        <div class="club-plan-list" role="group" aria-label="Срок подписки">
+          <button type="button" class="club-plan" data-plan="1" aria-pressed="true"><span>1 месяц<small>до 31 января</small></span><strong>400 ₽</strong></button>
+          <button type="button" class="club-plan" data-plan="2" aria-pressed="false"><span>2 месяца<small>до 28 февраля</small></span><strong>700 ₽</strong></button>
+          <button type="button" class="club-plan" data-plan="3" aria-pressed="false"><span>3 месяца<small>до 31 марта</small></span><strong>1000 ₽</strong></button>
+        </div>
+        <p class="club-help">Разовая оплата за выбранный период, без автоматического списания. Набор с 2 по 7 января включительно.</p>
+        <p class="club-help" id="clubPlanSummary" aria-live="polite">Выбрано: 1 месяц · 400 ₽</p>
+
+      </section>
+    </div>
+  </section>
+  
 
   <section id="catalogScreen" class="screen">
 
@@ -3189,6 +3286,7 @@
 
   const screens = {
     home:document.getElementById("homeScreen"),
+    club:document.getElementById("clubScreen"),
     catalog:document.getElementById("catalogScreen"),
     book:document.getElementById("bookScreen"),
     favorites:document.getElementById("favoritesScreen")
@@ -3254,6 +3352,28 @@
 
   }
 
+
+  // Информационный экран клуба, без оплаты внутри Telegram Mini App.
+  const clubSettings = {start:Date.parse("2027-01-02T00:00:00+03:00"),end:Date.parse("2027-01-08T00:00:00+03:00"),prices:{1:400,2:700,3:1000}};
+  function updateClubLabel(){
+    const now=Date.now();
+    const label=now>=clubSettings.end?"Набор закрыт":"Набор с 2 по 7 января включительно";
+    document.getElementById("clubPromoState").textContent=label;
+    document.getElementById("clubDetailState").textContent=label;
+  }
+  function openClub(){
+    hideScreens();screens.club.classList.add("active");
+    mainHeader.style.display="grid";bottomNav.style.display="grid";
+    setNav("home");previousScreen="home";updateClubLabel();window.scrollTo(0,0);
+  }
+  document.querySelectorAll(".club-plan").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".club-plan").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+    const n=Number(button.dataset.plan);
+    if(!clubSettings.prices[n])return;
+    document.getElementById("clubPlanSummary").textContent="Выбрано: "+n+(n===1?" месяц":" месяца")+" · "+clubSettings.prices[n]+" ₽";
+  }));
+  updateClubLabel();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateClubLabel();});
 
   function openCatalog() {
 
