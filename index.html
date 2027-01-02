@@ -1994,6 +1994,10 @@
 
   const authors = {
 
+    "Кэрри Элкс": [
+      "Фицджеральды"
+    ],
+
     "Кенеди Брайант": [
       "Одиночные книги"
     ],
@@ -2076,6 +2080,31 @@
 
 
   const books = {
+    esliByTyBylMoim: {
+  "id": "esliByTyBylMoim",
+  "title": "Если бы ты был моим",
+  "author": "Кэрри Элкс",
+  "series": "Фицджеральды",
+  "number": "0.5",
+  "cover": "esli-by-ty-byl-moim.png",
+  "file": "esli-by-ty-byl-moim.epub",
+  "tag": "НОВИНКА",
+  "tropes": [
+    "лучший друг старшего брата",
+    "разница в возрасте 26/36",
+    "запретные отношения",
+    "вынужденная близость",
+    "бывший профессиональный спортсмен / дизайнер",
+    "маленький городок"
+  ],
+  "annotation": [
+    "Год назад Отем Фицджеральд призналась в своих чувствах Паркеру Дэвису, лучшему другу своего старшего брата и бывшей звезде НФЛ. Но он отверг ее, и с тех пор она пообещала себе больше не совершать этой ошибки.",
+    "Когда брат просит Отем помочь с оформлением отеля на острове Либерти, она даже не подозревает, что ей снова придется столкнуться с Паркером. И не просто встретиться, а поселиться по соседству с ним.",
+    "На этот раз Паркер смотрит на нее совсем иначе, и с каждым днем обоим становится все сложнее сопротивляться взаимному притяжению.",
+    "Есть только одна проблема: ее брат ни за что не должен узнать об их отношениях.",
+    "А что, если мужчина, которого ей нельзя любить, окажется именно тем, с кем она хочет провести всю жизнь?"
+  ]
+},
     parenNaRozhdestvo: {
   "id": "parenNaRozhdestvo",
   "title": "Парень на Рождество",
@@ -3513,9 +3542,9 @@
   function renderHomeBooks() {
 
     const newestBooks = [
+      books.esliByTyBylMoim,
       books.parenNaRozhdestvo,
-      books.pogodaDlyaViski,
-      books.rozhdestvoSBossami
+      books.pogodaDlyaViski
     ];
 
     document.getElementById("homeBooks").innerHTML =
@@ -3610,8 +3639,13 @@
           if (normalizedTrope === "лучший друг брата / сестры") {
             return (
               normalizedItem === "лучший друг брата" ||
-              normalizedItem === "лучший друг сестры"
+              normalizedItem === "лучший друг сестры" ||
+              normalizedItem === "лучший друг старшего брата"
             );
+          }
+
+          if (normalizedTrope === "разница в возрасте") {
+            return normalizedItem === normalizedTrope || normalizedItem.startsWith(normalizedTrope + " ");
           }
 
           return normalizedItem === normalizedTrope;
